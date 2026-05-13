@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070a12" />
+  <title>AEHR · AAOI · FRMI 모바일 주식 분석</title>
+  <style>
+    :root{--bg:#070a12;--card:#101728;--card2:#141d31;--text:#edf4ff;--muted:#9aabc5;--line:rgba(255,255,255,.12);--blue:#75aaff;--cyan:#61dcff;--green:#78e6a4;--yellow:#ffd166;--red:#ff7b8a;--r:22px}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:radial-gradient(circle at 0 0,#203b72 0,#070a12 42%,#05060a 100%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased} a{color:inherit}.wrap{max-width:980px;margin:auto;padding:18px 14px calc(70px + env(safe-area-inset-bottom))}.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;padding:26px 20px;background:linear-gradient(135deg,rgba(117,170,255,.2),rgba(97,220,255,.07) 48%,rgba(255,255,255,.045));box-shadow:0 20px 70px rgba(0,0,0,.35)}.hero:after{content:"";position:absolute;right:-70px;top:-80px;width:210px;height:210px;border-radius:999px;background:rgba(97,220,255,.16);filter:blur(8px)}
+    h1{position:relative;margin:0 0 10px;font-size:clamp(31px,9.5vw,56px);line-height:1.02;letter-spacing:-.06em}.sub{position:relative;margin:0;color:#c8d6ef;font-size:15.5px}.chips{position:relative;display:flex;gap:8px;overflow:auto;padding:18px 0 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.07);font-size:12.5px;color:#dce8ff}.nav{position:sticky;top:0;z-index:5;margin:12px -14px 0;padding:8px 14px;background:linear-gradient(180deg,rgba(7,10,18,.94),rgba(7,10,18,.78));backdrop-filter:blur(12px);display:flex;gap:8px;overflow:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{flex:0 0 auto;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.07);padding:8px 12px;border-radius:999px;font-size:13px;color:#e7efff}
+    .cards{display:grid;gap:14px;margin-top:14px}.card{border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,var(--card),#0c1220);box-shadow:0 12px 36px rgba(0,0,0,.26);padding:18px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ticker{font-size:34px;font-weight:850;letter-spacing:-.05em}.name{margin-top:-3px;color:var(--muted);font-size:13.5px}.badge{white-space:nowrap;font-size:12px;font-weight:800;border-radius:999px;padding:6px 9px}.red{background:rgba(255,123,138,.16);color:#ffadb6}.yellow{background:rgba(255,209,102,.16);color:#ffe09c}.cyan{background:rgba(97,220,255,.16);color:#a5ecff}.price{margin:12px 0 8px;font-size:31px;font-weight:850;letter-spacing:-.045em}.kv{display:grid;gap:7px;margin-top:12px}.kv div{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:8px}.kv span{color:var(--muted)}.kv b{text-align:right}.good{color:var(--green)}.warn{color:var(--yellow)}.bad{color:var(--red)}.take{margin:15px 0 0;padding:13px 14px;border-left:4px solid var(--blue);border-radius:14px;background:rgba(117,170,255,.085)}
+    .section{margin-top:18px}.section h2{font-size:24px;letter-spacing:-.04em;margin:0 0 10px}.compare{display:grid;gap:10px}.row{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.045);padding:14px}.row h3{margin:0 0 8px;font-size:16px;color:#dce8ff}.cols{display:grid;gap:8px}.mini{padding:10px 11px;background:rgba(16,23,40,.78);border-radius:14px}.mini b{display:block;margin-bottom:2px}.rank{display:grid;grid-template-columns:1fr;gap:10px}.rank .card{padding:16px}.rank h3{margin:0 0 5px;font-size:16px}.note{padding:16px;border:1px dashed rgba(255,255,255,.24);border-radius:18px;background:rgba(255,255,255,.05)}.footer{margin:22px 2px 0;color:var(--muted);font-size:12.5px}.pill{display:inline-block;margin-top:8px;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:12px;color:#dce8ff}
+    @media(min-width:760px){.wrap{padding-top:36px}.hero{padding:34px}.cards{grid-template-columns:repeat(3,1fr)}.card{padding:20px}.ticker{font-size:31px}.price{font-size:30px}.cols{grid-template-columns:repeat(3,1fr)}.rank{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>AEHR · AAOI · FRMI<br>3종목 분석</h1>
+      <p class="sub">반도체 테스트, AI 광통신, AI 전력 인프라. 셋 다 성장 서사는 강하지만 가격과 실행 리스크가 핵심입니다.</p>
+      <div class="chips"><span class="chip">2026-05-13 기준</span><span class="chip">SEC filings + 공개 시세</span><span class="chip">투자 조언 아님</span><span class="chip">모바일 최적화</span></div>
+    </section>
+    <nav class="nav"><a href="#aehr">AEHR</a><a href="#aaoi">AAOI</a><a href="#frmi">FRMI</a><a href="#compare">비교</a><a href="#conclusion">결론</a></nav>
+
+    <section class="cards">
+      <article class="card" id="aehr"><div class="top"><div><div class="ticker">AEHR</div><div class="name">Aehr Test Systems · 반도체 테스트/번인 장비</div></div><span class="badge red">매우 비쌈</span></div><div class="price">$103.25</div><div class="kv"><div><span>시총 추정</span><b>약 $3.25B</b></div><div><span>최근 6개월</span><b class="good">+400%+</b></div><div><span>FY26 Q3 누적 매출</span><b>$31.2M</b></div><div><span>FY26 Q3 누적 순손실</span><b class="bad">-$8.5M</b></div><div><span>현금</span><b>$36.9M</b></div></div><p class="take"><b>판단:</b> 테마는 좋지만 실적 대비 가격이 너무 앞서 있습니다. 신규 진입은 실적 확인형/소액 투기 성격.</p></article>
+      <article class="card" id="aaoi"><div class="top"><div><div class="ticker">AAOI</div><div class="name">Applied Optoelectronics · AI/데이터센터 광통신</div></div><span class="badge yellow">모멘텀 강함</span></div><div class="price">$223.10</div><div class="kv"><div><span>시총 추정</span><b>약 $17.9B</b></div><div><span>최근 6개월</span><b class="good">+900%+</b></div><div><span>2026 Q1 매출</span><b>$151.1M</b></div><div><span>YoY 매출 성장</span><b class="good">약 +51%</b></div><div><span>2026 Q1 순손실</span><b class="bad">-$14.3M</b></div></div><p class="take"><b>판단:</b> 셋 중 실적 모멘텀은 가장 뚜렷합니다. 다만 AI 광통신 수혜가 이미 강하게 가격에 반영됐습니다.</p></article>
+      <article class="card" id="frmi"><div class="top"><div><div class="ticker">FRMI</div><div class="name">Fermi Inc. · AI 데이터센터/전력 인프라</div></div><span class="badge cyan">프로젝트 베팅</span></div><div class="price">$6.00</div><div class="kv"><div><span>시총 추정</span><b>약 $3.8B</b></div><div><span>핵심 프로젝트</span><b>Project Matador</b></div><div><span>2025 말 현금</span><b>$408.5M</b></div><div><span>2025 영업손실</span><b class="bad">-$177.8M</b></div><div><span>상업운영 목표</span><b>2027년 상반기</b></div></div><p class="take"><b>판단:</b> AI 전력 인프라 콜옵션. 성공 시 upside는 크지만 자금조달·허가·건설·고객 계약 리스크가 큽니다.</p></article>
+    </section>
+
+    <section class="section" id="compare"><h2>비교</h2><div class="compare">
+      <div class="row"><h3>핵심 테마</h3><div class="cols"><div class="mini"><b>AEHR</b>반도체 테스트/번인</div><div class="mini"><b>AAOI</b>AI 데이터센터 광통신</div><div class="mini"><b>FRMI</b>AI 데이터센터 + 자체 전력</div></div></div>
+      <div class="row"><h3>현재 검증도</h3><div class="cols"><div class="mini warn"><b>AEHR</b>낮음~중간</div><div class="mini good"><b>AAOI</b>상대적으로 높음</div><div class="mini bad"><b>FRMI</b>개발 단계</div></div></div>
+      <div class="row"><h3>주요 리스크</h3><div class="cols"><div class="mini"><b>AEHR</b>매출 규모 부족, 적자, 급등 후 멀티플</div><div class="mini"><b>AAOI</b>AI 기대 둔화, 적자, 하드웨어 멀티플 압축</div><div class="mini"><b>FRMI</b>파이낸싱, 허가, 건설 지연, 고객 계약</div></div></div>
+    </div></section>
+
+    <section class="section rank"><div class="card"><h3>펀더멘털 모멘텀</h3><b class="good">AAOI &gt; AEHR &gt; FRMI</b><p class="name">현재 매출 성장 근거는 AAOI가 가장 뚜렷합니다.</p></div><div class="card"><h3>테마 매력</h3><b class="good">FRMI ≈ AAOI &gt; AEHR</b><p class="name">AI 전력 병목과 광통신 수요는 시장 선호가 강합니다.</p></div><div class="card"><h3>실행 리스크</h3><b class="bad">FRMI &gt; AEHR &gt; AAOI</b><p class="name">FRMI는 프로젝트 파이낸싱/개발 리스크가 큽니다.</p></div><div class="card"><h3>신규 진입 난이도</h3><b class="bad">셋 다 높음</b><p class="name">급등 구간이라 추격보다 뉴스/실적 확인이 유리합니다.</p></div></section>
+
+    <section class="section note" id="conclusion"><b>내 결론:</b> 굳이 하나를 실적 기반으로 고르면 AAOI가 가장 낫지만 가격은 부담스럽습니다. AEHR은 실적 대비 선반영이 크고, FRMI는 성공하면 크지만 아직 프로젝트 베팅 성격이 강합니다. 세 종목 모두 핵심 포지션보다는 고위험 위성/이벤트성 포지션에 가깝습니다.<br><span class="pill">Not financial advice</span></section>
+    <p class="footer">자료: SEC filings, 공개 시장 데이터 기반 요약. 수치는 반올림했으며 실시간 시세가 아닙니다.</p>
+  </main>
+</body>
+</html>
